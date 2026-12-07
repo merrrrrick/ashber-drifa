@@ -57,7 +57,7 @@ export default function Home() {
       </section>
 
       <section className="page-shell flex min-h-[330px] flex-col items-center justify-center py-24 text-center sm:min-h-[400px]">
-        <h2 className="font-editorial text-4xl italic tracking-[-0.035em] sm:text-5xl">Thank you for being part of our story.</h2>
+        <h2 className="font-editorial text-4xl italic tracking-[-0.035em] sm:text-5xl">A moment in time, a lifetime in love.</h2>
         <div className="mt-5 w-screen max-w-none"><ScrollBasedVelocityImagesDemo /></div>
       </section>
 
