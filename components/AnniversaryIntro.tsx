@@ -112,7 +112,7 @@ export default function AnniversaryIntro() {
                   setPhase("hidden");
                   window.dispatchEvent(new Event("anniversary-intro-complete"));
                 }, 1000);
-              }, 10000);
+              }, 7000);
             }
           },
         });
@@ -166,7 +166,6 @@ export default function AnniversaryIntro() {
       <div className="anniversary-scene" ref={sceneRef}>
         <div className="anniversary-svg-stage" ref={svgHostRef} aria-hidden="true" />
         <div className="anniversary-card-copy" ref={cardCopyRef}>
-          <span className="anniversary-card-small">With love, always</span>
           <h1>Happy {ordinal(anniversary)}</h1>
           <p>Wedding Anniversary</p>
           <span className="anniversary-card-names">Ashber <i>&amp;</i> Drifa</span>
