@@ -112,7 +112,7 @@ export default function AnniversaryIntro() {
                   setPhase("hidden");
                   window.dispatchEvent(new Event("anniversary-intro-complete"));
                 }, 1000);
-              }, 7000);
+              }, 5000);
             }
           },
         });
