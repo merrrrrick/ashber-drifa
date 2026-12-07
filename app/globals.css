@@ -176,7 +176,7 @@ html::-webkit-scrollbar-corner {
   position: absolute;
   z-index: 8;
   /* Center the greeting within the SVG's paper bounds (x 406–1041, y 370–801). */
-  top: 55.5%;
+  top: 53.5%;
   left: 50%;
   display: flex;
   width: min(44%, 470px);
