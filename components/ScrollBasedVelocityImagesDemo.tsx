@@ -6,20 +6,21 @@ import {
 } from "@/registry/magicui/scroll-based-velocity";
 import { imageKitUrl } from "@/lib/imagekit";
 
+// A varied selection from each of the five wedding chapters.
 const IMAGES_ROW_A = [
-  "wedding/groom/001.jpg",
-  "wedding/groom/002.jpg",
-  "wedding/groom/003.jpg",
-  "wedding/groom/004.jpg",
-  "wedding/groom/005.jpg",
+  "ashber-drifa/groom/da-groom-8.jpg",
+  "ashber-drifa/bride/da-bride-12.jpg",
+  "ashber-drifa/nuptials/da-nuptials-7.jpg",
+  "ashber-drifa/photoshoot/da-photoshoot-9.jpg",
+  "ashber-drifa/reception/da-reception-15.jpg",
 ];
 
 const IMAGES_ROW_B = [
-  "wedding/bride/001.jpg",
-  "wedding/bride/002.jpg",
-  "wedding/bride/003.jpg",
-  "wedding/bride/004.jpg",
-  "wedding/bride/005.jpg",
+  "ashber-drifa/groom/da-groom-41.jpg",
+  "ashber-drifa/bride/da-bride-38.jpg",
+  "ashber-drifa/nuptials/da-nuptials-33.jpg",
+  "ashber-drifa/photoshoot/da-photoshoot-42.jpg",
+  "ashber-drifa/reception/da-reception-46.jpg",
 ];
 
 function ImageRow({ images }: { images: string[] }) {
