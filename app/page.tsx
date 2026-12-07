@@ -8,9 +8,9 @@ import { wedding } from "@/data/wedding";
 import ScrollBasedVelocityImagesDemo from "@/components/ScrollBasedVelocityImagesDemo";
 
 const chapterCovers: Record<string, string> = {
-  groom: "wedding/groom/001.jpg",
+  groom: "ashber-drifa/groom/da-groom-17.jpg",
   bride: "ashber-drifa/bride/da-bride-47.jpg",
-  nuptials: "wedding/nuptials/001.jpg",
+  nuptials: "ashber-drifa/nuptials/da-nuptials-13.jpg",
   photoshoot: "wedding/photoshoot/001.jpg",
   reception: "ashber-drifa/reception/HUS01249.jpg",
 };
