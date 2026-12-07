@@ -61,14 +61,9 @@ export default function AnniversaryIntro() {
       aria-label={ordinal(anniversary) + " wedding anniversary"}
     >
       <div className="anniversary-scene">
-        <div className="anniversary-copy" aria-live="polite">
-          <p className="anniversary-kicker">A day worth celebrating</p>
-          <h1>Happy {ordinal(anniversary)}<br />Wedding Anniversary</h1>
-          <span className="anniversary-rule" />
-          <p className="anniversary-names">Ashber <span>&</span> Drifa</p>
-        </div>
-
         <div className="anniversary-envelope-wrap" aria-hidden="true">
+          <div className="anniversary-envelope">
+            <div className="anniversary-envelope-back" />
           <div className="anniversary-card">
             <div className="anniversary-card-inner">
               <span className="anniversary-card-small">With love, always</span>
@@ -78,9 +73,6 @@ export default function AnniversaryIntro() {
               <span className="anniversary-card-date">8 December</span>
             </div>
           </div>
-
-          <div className="anniversary-envelope">
-            <div className="anniversary-envelope-back" />
             <div className="anniversary-envelope-front">
               <span className="anniversary-envelope-ornament anniversary-ornament-left">❧</span>
               <span className="anniversary-envelope-ornament anniversary-ornament-right">❧</span>
