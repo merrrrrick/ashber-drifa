@@ -165,11 +165,15 @@ export default function AnniversaryIntro() {
     >
       <div className="anniversary-scene" ref={sceneRef}>
         <div className="anniversary-svg-stage" ref={svgHostRef} aria-hidden="true" />
-        <div className="anniversary-card-copy" ref={cardCopyRef}>
-          <h1>Happy {ordinal(anniversary)}</h1>
-          <p>Wedding Anniversary</p>
-          <span className="anniversary-card-names">Ashber <i>&amp;</i> Drifa</span>
-          <span className="anniversary-card-date">8 December</span>
+        {/* The outer wrapper owns positioning/centering; GSAP only animates the inner element,
+            so it can never overwrite the CSS translate(-50%, -50%) used to centre the copy. */}
+        <div className="anniversary-card-copy">
+          <div className="anniversary-card-copy-inner" ref={cardCopyRef}>
+            <h1>Happy {ordinal(anniversary)}</h1>
+            <p>Wedding Anniversary</p>
+            <span className="anniversary-card-names">Ashber <i>&amp;</i> Drifa</span>
+            <span className="anniversary-card-date">8 December</span>
+          </div>
         </div>
       </div>
     </div>

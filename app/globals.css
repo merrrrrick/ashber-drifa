@@ -178,14 +178,16 @@ html::-webkit-scrollbar-corner {
   /* Match the paper's visible bounds after its desktop GSAP y-offset. */
   top: 51.7%;
   left: 50.25%;
-  display: flex;
   width: 44.1%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.anniversary-card-copy-inner {
+  display: flex;
   flex-direction: column;
   align-items: center;
   color: #5b463c;
   text-align: center;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 .anniversary-card-small, .anniversary-card-date {
   color: #927b63;
