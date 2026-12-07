@@ -1,0 +1,11 @@
+Anniversary envelope SVG attribution and license
+
+The SVG artwork is adapted from:
+https://github.com/patsma/envelope-gsap-2025
+Project description: Elegant SVG envelope opening animation with GSAP.
+The upstream repository identifies its license as GPL-3.0.
+
+This SVG is included and adapted under GPL-3.0. The full license text is available at:
+https://www.gnu.org/licenses/gpl-3.0.txt
+
+The GSAP timeline in components/AnniversaryIntro.tsx is an adaptation of the sequence documented in the upstream repository's src/main.js. GSAP is separately installed as a project dependency and remains under its own license.

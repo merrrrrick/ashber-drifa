@@ -142,12 +142,10 @@ html::-webkit-scrollbar-corner {
 }
 
 
-/* Annual anniversary envelope opening */
+/* GSAP anniversary envelope opening, adapted from patsma/envelope-gsap-2025 (GPL-3.0). */
 .anniversary-intro {
-  --anniv-paper: #f4efdf;
-  --anniv-paper-shadow: #d8ceb8;
+  --anniv-paper: #f8f4e9;
   --anniv-ink: #493b32;
-  --anniv-wine: #4b101c;
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -158,260 +156,79 @@ html::-webkit-scrollbar-corner {
   color: var(--anniv-ink);
   opacity: 1;
 }
-:root[data-theme="dark"] .anniversary-intro {
-  background: #191715;
-  --anniv-paper: #e9e0cc;
-  --anniv-paper-shadow: #c8b99e;
-  --anniv-ink: #392d27;
-}
+:root[data-theme="dark"] .anniversary-intro { background: #191715; }
 .anniversary-scene {
   position: relative;
+  display: grid;
+  width: min(96vw, 1100px);
+  max-height: 88svh;
+  aspect-ratio: 1440 / 967.43;
+  place-items: center;
+}
+.anniversary-svg-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.anniversary-svg-stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.anniversary-card-copy {
+  position: absolute;
+  z-index: 8;
+  top: 29%;
+  left: 50%;
   display: flex;
-  width: min(100%, 900px);
-  min-height: min(100svh, 900px);
+  width: min(50%, 520px);
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(28px, 6vh, 64px);
-  padding: 40px 22px;
-}
-.anniversary-copy {
-  position: absolute;
-  z-index: 5;
-  top: max(7vh, 42px);
-  width: 100%;
-  padding: 0 20px;
+  color: #5b463c;
   text-align: center;
-  opacity: 0;
-  transform: translateY(12px);
-  animation: anniversary-copy-reveal 900ms cubic-bezier(.2,.8,.2,1) 3.5s forwards;
-}
-.anniversary-kicker {
-  margin: 0 0 14px;
-  color: #8b7562;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .28em;
-  text-transform: uppercase;
-}
-.anniversary-copy h1 {
-  margin: 0;
-  color: var(--anniv-ink);
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(34px, 7vw, 64px);
-  font-weight: 400;
-  letter-spacing: -.045em;
-  line-height: .98;
-}
-.anniversary-rule {
-  display: block;
-  width: 42px;
-  height: 1px;
-  margin: 19px auto 12px;
-  background: #a78a6e;
-}
-.anniversary-names {
-  margin: 0;
-  color: #8b7562;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 21px;
-  font-style: italic;
-}
-.anniversary-names span { color: #9a5960; }
-.anniversary-envelope-wrap {
-  position: relative;
-  width: min(82vw, 510px);
-  aspect-ratio: 1.58 / 1;
-  margin-top: clamp(130px, 21vh, 190px);
-  perspective: 1200px;
-}
-.anniversary-envelope {
-  position: absolute;
-  inset: 0;
-  z-index: auto;
-  overflow: visible;
-  filter: drop-shadow(0 20px 28px rgb(57 43 28 / 13%));
-}
-.anniversary-envelope-back {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  border: 1px solid #ded4c0;
-  background: linear-gradient(145deg, #f6f0df, var(--anniv-paper) 62%, #e9dfca);
-}
-.anniversary-envelope-front {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  overflow: hidden;
-  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
-  background:
-    linear-gradient(145deg, transparent 49.7%, rgb(174 157 126 / 32%) 50%, transparent 50.3%),
-    linear-gradient(35deg, transparent 49.7%, rgb(174 157 126 / 25%) 50%, transparent 50.3%),
-    linear-gradient(155deg, #f4eedc, #e9dfca);
-}
-.anniversary-envelope-ornament {
-  position: absolute;
-  top: 3%;
-  color: #b9a987;
-  font-family: Georgia, serif;
-  font-size: clamp(68px, 13vw, 118px);
-  line-height: 1;
-  opacity: .64;
-}
-.anniversary-ornament-left { left: 3%; transform: rotate(-35deg); }
-.anniversary-ornament-right { right: 3%; transform: scaleX(-1) rotate(-35deg); }
-.anniversary-envelope-center-ornament {
-  position: absolute;
-  top: 28%;
-  left: 50%;
-  color: #b7a581;
-  font-family: Georgia, serif;
-  font-size: clamp(46px, 8vw, 72px);
-  transform: translateX(-50%);
-  opacity: .7;
-}
-.anniversary-envelope-flap {
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 76%;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: 50% 0;
-  transform: rotateX(0deg);
-  backface-visibility: visible;
-  background:
-    radial-gradient(ellipse at 50% 75%, transparent 0 20%, rgb(176 158 124 / 18%) 21%, transparent 22%),
-    linear-gradient(155deg, #f7f1e2, #e6dbc4);
-  border-top: 1px solid #d9ceb8;
-  filter: drop-shadow(0 3px 3px rgb(70 53 32 / 10%));
-  animation: anniversary-flap-open 1.25s cubic-bezier(.2,.8,.2,1) 1.45s forwards;
-}
-.anniversary-flap-ornament {
-  position: absolute;
-  top: 37%;
-  left: 50%;
-  color: #b8a782;
-  font-family: Georgia, serif;
-  font-size: clamp(54px, 9vw, 82px);
-  transform: translate(-50%, -50%);
-  opacity: .72;
-}
-.anniversary-wax-seal {
-  position: absolute;
-  z-index: 6;
-  top: 72%;
-  left: 50%;
-  display: grid;
-  width: clamp(68px, 12vw, 94px);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 3px solid #541c27;
-  border-radius: 48% 52% 51% 49% / 52% 47% 53% 48%;
-  background:
-    radial-gradient(circle at 35% 28%, rgb(255 255 255 / 14%), transparent 34%),
-    radial-gradient(circle at 65% 75%, #2c0710, #5b1724 65%, #741f30);
-  box-shadow: inset 0 0 0 2px rgb(20 0 5 / 35%), 0 5px 10px rgb(37 12 15 / 22%);
-  transform: translate(-50%, -50%);
-  animation: anniversary-seal-away 550ms ease 1.42s forwards;
-}
-.anniversary-wax-seal img {
-  width: 58%;
-  height: 58%;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-  opacity: .88;
-}
-.anniversary-wax-seal > span {
-  color: #ead8d2;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 25px;
-  letter-spacing: -.12em;
-}
-.anniversary-wax-seal > span span { color: #d7a3a1; font-style: italic; }
- .anniversary-card {
-  position: absolute;
-  z-index: 1;
-  top: 4%;
-  left: 7%;
-  display: grid;
-  width: 86%;
-  height: 90%;
-  place-items: center;
-  border: 1px solid #e3d9c7;
-  background: linear-gradient(145deg, #fffdf6, #f1eadb);
-  box-shadow: 0 8px 22px rgb(65 47 30 / 10%);
-  transform: translateY(0%);
-  animation: anniversary-card-rise 1.8s cubic-bezier(.16,1,.3,1) 2.7s forwards;
-}
-.anniversary-card-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 12px;
-  text-align: center;
+  transform: translate(-50%, 22px);
+  pointer-events: none;
 }
 .anniversary-card-small, .anniversary-card-date {
   color: #927b63;
-  font-size: 8px;
+  font-size: clamp(7px, 1.05vw, 12px);
   letter-spacing: .2em;
   text-transform: uppercase;
 }
-.anniversary-card-title {
-  margin-top: 12px;
+.anniversary-card-copy h1 {
+  margin: .4em 0 0;
   color: #5b1724;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(24px, 5vw, 42px);
+  font-size: clamp(25px, 4.2vw, 54px);
   font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: 1;
 }
-.anniversary-card-subtitle {
+.anniversary-card-copy p {
+  margin: .15em 0 0;
   color: #5b463c;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(14px, 2.7vw, 20px);
+  font-size: clamp(14px, 2vw, 25px);
   letter-spacing: .04em;
 }
 .anniversary-card-names {
-  margin-top: 12px;
+  margin-top: clamp(8px, 1.2vw, 16px);
   color: #8b7562;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 17px;
+  font-size: clamp(12px, 1.7vw, 21px);
 }
 .anniversary-card-names i { color: #9a5960; }
-.anniversary-card-date { margin-top: 8px; font-size: 7px; }
+.anniversary-card-date { margin-top: clamp(5px, .7vw, 10px); font-size: clamp(6px, .8vw, 10px); }
 .anniversary-intro.is-leaving { animation: anniversary-screen-out 1s ease forwards; pointer-events: none; }
-@keyframes anniversary-flap-open {
-  0% { transform: rotateX(0deg); z-index: 4; }
-  99% { z-index: 4; }
-  100% { transform: rotateX(180deg); z-index: 0; }
+@keyframes anniversary-screen-out { to { opacity: 0; visibility: hidden; } }
+@media (max-width: 600px) {
+  .anniversary-scene { width: 100vw; max-height: 76svh; }
+  .anniversary-card-copy { top: 27%; width: 52%; }
+  .anniversary-card-copy h1 { font-size: clamp(18px, 5.1vw, 30px); }
+  .anniversary-card-copy p { font-size: clamp(11px, 3.2vw, 18px); }
+  .anniversary-card-names { font-size: clamp(10px, 2.7vw, 15px); }
 }
-@keyframes anniversary-seal-away {
-  to { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
-}
-@keyframes anniversary-card-rise {
-  0% { z-index: 1; transform: translateY(0%); }
-  1% { z-index: 5; }
-  100% { z-index: 5; transform: translateY(-62%); }
-}
-@keyframes anniversary-copy-reveal {
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes anniversary-screen-out {
-  to { opacity: 0; visibility: hidden; }
-}
-@media (max-height: 700px) {
-  .anniversary-copy { top: 4vh; }
-  .anniversary-envelope-wrap { width: min(72vw, 420px); margin-top: 160px; }
-}
-@media (max-width: 480px) {
-  .anniversary-scene { padding-inline: 14px; }
-  .anniversary-envelope-wrap { width: 88vw; margin-top: 145px; }
-  .anniversary-copy h1 { font-size: clamp(32px, 9vw, 46px); }
+@media (max-height: 520px) {
+  .anniversary-scene { width: min(86vw, 1000px); max-height: 90svh; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .anniversary-copy { opacity: 1; transform: none; animation: none; }
-  .anniversary-envelope-flap, .anniversary-wax-seal, .anniversary-card { animation: none; }
-  .anniversary-card { z-index: 5; transform: translateY(-62%); }
   .anniversary-intro.is-leaving { animation-duration: 300ms; }
 }
