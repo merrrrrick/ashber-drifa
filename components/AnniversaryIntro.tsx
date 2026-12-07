@@ -25,7 +25,7 @@ export default function AnniversaryIntro() {
 
   useEffect(() => {
     const now = new Date();
-    if (now.getMonth() !== 11 || now.getDate() !== 8 || now.getFullYear() < 2026) return;
+    if (now.getFullYear() < 2026) return;
 
     const syncTheme = () => {
       setMonogram(document.documentElement.dataset.theme === "dark" ? darkMonogram : lightMonogram);
