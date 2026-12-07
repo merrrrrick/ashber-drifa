@@ -66,6 +66,8 @@ button { font: inherit; touch-action: manipulation; }
 .gallery-featured img { display: block; width: 100%; height: auto; }
 .gallery-featured--narrow { max-width: 1120px; }
 .gallery--bride { column-gap: 28px; }
+.gallery--bride .gallery-item { aspect-ratio: 4 / 3; }
+.gallery--bride .gallery-item img { width: 100%; height: 100%; object-fit: contain; }
 .gallery--photoshoot { column-gap: 18px; }
 .gallery--reception { column-gap: 30px; }
 .gallery--nuptials, .gallery--groom { column-gap: 24px; }

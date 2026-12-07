@@ -20,7 +20,8 @@ export default function Lightbox({ images, activeIndex, onClose, onPrevious, onN
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartX = useRef<number | null>(null);
   const reduceMotion = useReducedMotion();
-  const imageUrl = imageKitUrl(images[activeIndex], "w-2400,q-90,f-auto");
+  const isBrideOriginal = images[activeIndex]?.startsWith("ashber-drifa/bride/");
+  const imageUrl = imageKitUrl(images[activeIndex], isBrideOriginal ? undefined : "w-2400,q-90,f-auto");
   const transition = reduceMotion ? { duration: 0.01 } : { duration: 0.24, ease: easing };
 
   useEffect(() => {
