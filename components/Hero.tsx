@@ -21,8 +21,7 @@ export default function Hero() {
     syncTheme();
 
     const now = new Date();
-    // Temporary all-date testing: show the anniversary intro every day from 2026 onward.
-    const anniversaryIntroToday = now.getFullYear() >= 2026;
+    const anniversaryIntroToday = now.getMonth() === 11 && now.getDate() === 8;
 
     const enableRolling = () => setRollingReady(true);
     if (anniversaryIntroToday) {
