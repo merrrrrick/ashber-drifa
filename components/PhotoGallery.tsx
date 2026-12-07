@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import IKImage from "./IKImage";
+import BrideGalleryImage from "./BrideGalleryImage";
 import Lightbox from "./Lightbox";
 
 interface PhotoGalleryProps { images: string[]; variant: string; }
@@ -35,7 +36,11 @@ export default function PhotoGallery({ images, variant }: PhotoGalleryProps) {
           const imageIndex = featuredFirst ? index + 1 : index;
           return (
             <button key={image} type="button" onClick={() => setActiveIndex(imageIndex)} aria-label={"Open wedding photograph " + (imageIndex + 1)} className="gallery-item text-left">
-              <IKImage src={image} alt={"Ashber and Drifa wedding photograph " + (imageIndex + 1)} width={1500} className="h-auto w-full" />
+              {variant === "bride" ? (
+                <BrideGalleryImage src={image} alt={"Ashber and Drifa wedding photograph " + (imageIndex + 1)} />
+              ) : (
+                <IKImage src={image} alt={"Ashber and Drifa wedding photograph " + (imageIndex + 1)} width={1500} className="h-auto w-full" />
+              )}
             </button>
           );
         })}
