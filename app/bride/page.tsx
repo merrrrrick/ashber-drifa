@@ -45,6 +45,15 @@ const images = [
   "ashber-drifa/bride/da-bride-42.jpg",
   "ashber-drifa/bride/da-bride-43.jpg",
   "ashber-drifa/bride/da-bride-44.jpg",
+  "ashber-drifa/bride/da-bride-45.jpg",
+  "ashber-drifa/bride/da-bride-46.jpg",
+  "ashber-drifa/bride/da-bride-47.jpg",
+  "ashber-drifa/bride/da-bride-48.jpg",
+  "ashber-drifa/bride/da-bride-49.jpg",
+  "ashber-drifa/bride/da-bride-50.jpg",
+  "ashber-drifa/bride/da-bride-51.jpg",
+  "ashber-drifa/bride/da-bride-52.jpg",
+  "ashber-drifa/bride/da-bride-53.jpg",
 ];
 
 export default function BridePage() {

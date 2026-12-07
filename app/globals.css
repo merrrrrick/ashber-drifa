@@ -67,7 +67,9 @@ button { font: inherit; touch-action: manipulation; }
 .gallery-featured--narrow { max-width: 1120px; }
 .gallery--bride { column-gap: 28px; }
 .gallery--bride .gallery-item { aspect-ratio: 4 / 3; }
-.gallery--bride .gallery-item img { width: 100%; height: 100%; object-fit: contain; }
+.gallery--bride .gallery-item img { display: block; width: 100%; height: 100%; }
+.gallery--bride .gallery-item img.bride-preview-landscape { object-fit: cover; object-position: center; }
+.gallery--bride .gallery-item img.bride-preview-portrait { object-fit: contain; object-position: center 62%; }
 .gallery--photoshoot { column-gap: 18px; }
 .gallery--reception { column-gap: 30px; }
 .gallery--nuptials, .gallery--groom { column-gap: 24px; }
