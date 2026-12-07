@@ -15,11 +15,27 @@ const darkHeroVideo = imageKitUrl(
 
 export default function Hero() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [rollingReady, setRollingReady] = useState(false);
   useEffect(() => {
     const syncTheme = () => setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     syncTheme();
+
+    const now = new Date();
+    const anniversaryIntroToday =
+      now.getFullYear() >= 2026 && now.getMonth() === 11 && now.getDate() === 8;
+
+    const enableRolling = () => setRollingReady(true);
+    if (anniversaryIntroToday) {
+      window.addEventListener("anniversary-intro-complete", enableRolling, { once: true });
+    } else {
+      setRollingReady(true);
+    }
+
     window.addEventListener("theme-change", syncTheme);
-    return () => window.removeEventListener("theme-change", syncTheme);
+    return () => {
+      window.removeEventListener("theme-change", syncTheme);
+      window.removeEventListener("anniversary-intro-complete", enableRolling);
+    };
   }, []);
   const video = theme === "dark" ? darkHeroVideo : lightHeroVideo;
   return (
@@ -32,11 +48,15 @@ export default function Hero() {
         <source src={video} type="video/mp4" />
       </video>
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
-        <GlitchTitle
-          text={`${wedding.groom.toUpperCase()} & ${wedding.bride.toUpperCase()}`}
-          className="font-editorial text-[clamp(1.9rem,8.2vw,7.5rem)] font-normal leading-[0.9] tracking-[-0.045em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]"
-        />
-        <RollingDate date="8.8.2025" className="mt-4 font-editorial text-lg tracking-[0.12em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)] sm:text-2xl" />
+        {rollingReady && (
+          <>
+            <GlitchTitle
+              text={`${wedding.groom.toUpperCase()} & ${wedding.bride.toUpperCase()}`}
+              className="font-editorial text-[clamp(1.9rem,8.2vw,7.5rem)] font-normal leading-[0.9] tracking-[-0.045em] drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)]"
+            />
+            <RollingDate date="8.8.2025" className="mt-4 font-editorial text-lg tracking-[0.12em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)] sm:text-2xl" />
+          </>
+        )}
       </div>
       <a href="#chapters" className="absolute bottom-8 left-1/2 z-20 flex min-h-11 -translate-x-1/2 items-center gap-3 text-[9px] font-medium uppercase tracking-[0.24em] text-white/90" aria-label="Scroll to discover the wedding album">
         Discover the story <ArrowDown size={14} strokeWidth={1.5} />
