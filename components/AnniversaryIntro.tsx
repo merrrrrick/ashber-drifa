@@ -27,7 +27,8 @@ export default function AnniversaryIntro() {
   const cardCopyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (new Date().getFullYear() < 2026) return;
+    const today = new Date();
+    if (today.getMonth() !== 11 || today.getDate() !== 8) return;
 
     let cancelled = false;
     let timeline: gsap.core.Timeline | undefined;
