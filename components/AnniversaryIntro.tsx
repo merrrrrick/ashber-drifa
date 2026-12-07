@@ -90,6 +90,8 @@ export default function AnniversaryIntro() {
         }
 
         const envelopeParts = ["#pattern-top", "#closed", "#shadows-inner", "#pattern-bottom", "#accents", "#body", "#bottom-shadow"];
+        // The original 500-unit drop is too large at desktop scale; preserve it on mobile.
+        const revealDistance = window.matchMedia("(min-width: 601px)").matches ? 300 : 500;
         gsap.set(["#pattern-top", "#paper"], { scaleY: 0, transformOrigin: "center bottom" });
         gsap.set("#paper-mask", { y: 0 });
         gsap.set(envelopeParts, { y: 0 });
@@ -119,8 +121,8 @@ export default function AnniversaryIntro() {
           .to("#closed", { scaleY: -1, transformOrigin: "center top", duration: 1.15, ease: "linear" }, "<")
           .to("#pattern-top", { scaleY: 1, transformOrigin: "center bottom", duration: 1.35, ease: "linear" }, "-=0.85")
           .to("#paper", { scaleY: 1, transformOrigin: "center bottom", duration: 1.45 }, "-=1.05")
-          .to("#paper-mask", { y: "+=500", duration: 2.25 }, "-=0.55")
-          .to(envelopeParts, { y: "+=500", duration: 2.35 }, "<")
+          .to("#paper-mask", { y: "+=" + revealDistance, duration: 2.25 }, "-=0.55")
+          .to(envelopeParts, { y: "+=" + revealDistance, duration: 2.35 }, "<")
           .to("#paper-mask-full", { autoAlpha: 1, duration: 0.01 }, "-=0.9")
           .fromTo("#shadows-inner", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.65 }, "-=0.5")
           .to(cardCopyRef.current, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out" }, "-=1.35");
