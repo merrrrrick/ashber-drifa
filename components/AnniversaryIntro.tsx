@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
 import { imageKitUrl } from "@/lib/imagekit";
 
 type Phase = "hidden" | "opening" | "leaving";
@@ -21,40 +22,135 @@ function ordinal(value: number) {
 
 export default function AnniversaryIntro() {
   const [phase, setPhase] = useState<Phase>("hidden");
-  const [monogram, setMonogram] = useState(lightMonogram);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const svgHostRef = useRef<HTMLDivElement>(null);
+  const cardCopyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const now = new Date();
-    if (now.getMonth() !== 11 || now.getDate() !== 8 || now.getFullYear() < 2026) return;
+    if (new Date().getFullYear() < 2026) return;
 
-    const syncTheme = () => {
-      setMonogram(document.documentElement.dataset.theme === "dark" ? darkMonogram : lightMonogram);
-    };
-    syncTheme();
-    setPhase("opening");
-
-    const themeListener = () => syncTheme();
-    window.addEventListener("theme-change", themeListener);
-    const exitTimer = window.setTimeout(() => setPhase("leaving"), 7600);
-    const finishTimer = window.setTimeout(() => {
-      setPhase("hidden");
-      window.dispatchEvent(new Event("anniversary-intro-complete"));
-    }, 8600);
-
+    let cancelled = false;
+    let timeline: gsap.core.Timeline | undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    setPhase("opening");
+
+    const loadAndAnimate = async () => {
+      try {
+        const response = await fetch("/anniversary-envelope.svg");
+        if (!response.ok) throw new Error("Unable to load anniversary envelope SVG");
+        const svgMarkup = await response.text();
+        if (cancelled || !svgHostRef.current) return;
+
+        svgHostRef.current.innerHTML = svgMarkup;
+        const svg = svgHostRef.current.querySelector("svg");
+        if (!svg) throw new Error("Anniversary envelope SVG is missing");
+
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", "An envelope opening to reveal an anniversary card");
+        svg.style.width = "100%";
+        svg.style.height = "100%";
+        svg.style.overflow = "visible";
+
+        const byId = (id: string) => svg.querySelector<SVGElement>("#" + id);
+        const textArt = byId("text");
+        const arrow = byId("arrow");
+        const button = byId("button");
+        if (textArt) textArt.style.display = "none";
+        if (arrow) arrow.style.display = "none";
+
+        // Replace the reference project's round button with the DA monogram wax seal.
+        if (button) {
+          button.replaceChildren();
+          const ns = "http://www.w3.org/2000/svg";
+          const seal = document.createElementNS(ns, "circle");
+          seal.setAttribute("cx", "723.36");
+          seal.setAttribute("cy", "672.32");
+          seal.setAttribute("r", "48");
+          seal.setAttribute("fill", "#5b1724");
+          seal.setAttribute("stroke", "#a9825a");
+          seal.setAttribute("stroke-width", "4");
+          const mark = document.createElementNS(ns, "image");
+          mark.setAttribute("x", "694");
+          mark.setAttribute("y", "643");
+          mark.setAttribute("width", "58");
+          mark.setAttribute("height", "58");
+          mark.setAttribute("preserveAspectRatio", "xMidYMid meet");
+          const markUrl = document.documentElement.dataset.theme === "dark" ? darkMonogram : lightMonogram;
+          mark.setAttribute("href", markUrl);
+          mark.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", markUrl);
+          button.append(seal, mark);
+          const updateSeal = () => {
+            const url = document.documentElement.dataset.theme === "dark" ? darkMonogram : lightMonogram;
+            mark.setAttribute("href", url);
+            mark.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", url);
+          };
+          window.addEventListener("theme-change", updateSeal);
+          cleanupTheme = () => window.removeEventListener("theme-change", updateSeal);
+        }
+
+        const envelopeParts = ["#pattern-top", "#closed", "#shadows-inner", "#pattern-bottom", "#accents", "#body", "#bottom-shadow"];
+        gsap.set(["#pattern-top", "#paper"], { scaleY: 0, transformOrigin: "center bottom" });
+        gsap.set("#paper-mask", { y: 0 });
+        gsap.set(envelopeParts, { y: 0 });
+        gsap.set("#paper-mask-full", { autoAlpha: 0 });
+        if (cardCopyRef.current) gsap.set(cardCopyRef.current, { autoAlpha: 0, y: 22 });
+
+        timeline = gsap.timeline({
+          defaults: { ease: "power2.inOut" },
+          onComplete: () => {
+            if (!cancelled) {
+              window.setTimeout(() => {
+                if (cancelled) return;
+                setPhase("leaving");
+                window.setTimeout(() => {
+                  if (cancelled) return;
+                  setPhase("hidden");
+                  window.dispatchEvent(new Event("anniversary-intro-complete"));
+                }, 1000);
+              }, 1200);
+            }
+          },
+        });
+
+        // Envelope opening and paper emergence, adapted from the linked GSAP timeline.
+        timeline
+          .to("#button", { autoAlpha: 0, scale: 0.35, transformOrigin: "center center", duration: 0.45 })
+          .to("#closed", { scaleY: -1, transformOrigin: "center top", duration: 1.15, ease: "linear" }, "<")
+          .to("#pattern-top", { scaleY: 1, transformOrigin: "center bottom", duration: 1.35, ease: "linear" }, "-=0.85")
+          .to("#paper", { scaleY: 1, transformOrigin: "center bottom", duration: 1.45 }, "-=1.05")
+          .to("#paper-mask", { y: "+=500", duration: 2.25 }, "-=0.55")
+          .to(envelopeParts, { y: "+=500", duration: 2.35 }, "<")
+          .to("#paper-mask-full", { autoAlpha: 1, duration: 0.01 }, "-=0.9")
+          .fromTo("#shadows-inner", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.65 }, "-=0.5")
+          .to(cardCopyRef.current, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power2.out" }, "-=1.35");
+      } catch (error) {
+        console.error(error);
+        if (!cancelled) {
+          setPhase("leaving");
+          window.setTimeout(() => {
+            if (!cancelled) {
+              setPhase("hidden");
+              window.dispatchEvent(new Event("anniversary-intro-complete"));
+            }
+          }, 1000);
+        }
+      }
+    };
+
+    let cleanupTheme = () => {};
+    void loadAndAnimate();
 
     return () => {
-      window.removeEventListener("theme-change", themeListener);
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(finishTimer);
+      cancelled = true;
+      cleanupTheme();
+      timeline?.kill();
       document.body.style.overflow = previousOverflow;
     };
   }, []);
 
   if (phase === "hidden") return null;
-
-  const anniversary = new Date().getFullYear() - 2025;
+  const anniversary = Math.max(1, new Date().getFullYear() - 2025);
 
   return (
     <div
@@ -63,36 +159,14 @@ export default function AnniversaryIntro() {
       aria-modal="true"
       aria-label={ordinal(anniversary) + " wedding anniversary"}
     >
-      <div className="anniversary-scene">
-        <div className="anniversary-envelope-wrap" aria-hidden="true">
-          <div className="anniversary-envelope">
-            <div className="anniversary-envelope-back" />
-          <div className="anniversary-card">
-            <div className="anniversary-card-inner">
-              <span className="anniversary-card-small">With love, always</span>
-              <span className="anniversary-card-title">Happy {ordinal(anniversary)}</span>
-              <span className="anniversary-card-subtitle">Wedding Anniversary</span>
-              <span className="anniversary-card-names">Ashber <i>&</i> Drifa</span>
-              <span className="anniversary-card-date">8 December</span>
-            </div>
-          </div>
-            <div className="anniversary-envelope-front">
-              <span className="anniversary-envelope-ornament anniversary-ornament-left">❧</span>
-              <span className="anniversary-envelope-ornament anniversary-ornament-right">❧</span>
-              <span className="anniversary-envelope-center-ornament">❦</span>
-            </div>
-            <div className="anniversary-envelope-flap">
-              <span className="anniversary-flap-ornament">❦</span>
-            </div>
-            <div className="anniversary-wax-seal">
-              {monogram ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={monogram} alt="" />
-              ) : (
-                <span>A<span>&</span>D</span>
-              )}
-            </div>
-          </div>
+      <div className="anniversary-scene" ref={sceneRef}>
+        <div className="anniversary-svg-stage" ref={svgHostRef} aria-hidden="true" />
+        <div className="anniversary-card-copy" ref={cardCopyRef}>
+          <span className="anniversary-card-small">With love, always</span>
+          <h1>Happy {ordinal(anniversary)}</h1>
+          <p>Wedding Anniversary</p>
+          <span className="anniversary-card-names">Ashber <i>&amp;</i> Drifa</span>
+          <span className="anniversary-card-date">8 December</span>
         </div>
       </div>
     </div>
