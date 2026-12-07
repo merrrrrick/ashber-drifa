@@ -12,8 +12,8 @@ const chapterCovers: Record<string, string> = {
   groom: "ashber-drifa/groom/da-groom-17.jpg",
   bride: "ashber-drifa/bride/da-bride-47.jpg",
   nuptials: "ashber-drifa/nuptials/da-nuptials-13.jpg",
-  photoshoot: "wedding/photoshoot/001.jpg",
-  reception: "ashber-drifa/reception/HUS01249.jpg",
+  photoshoot: "ashber-drifa/photoshoot/da-photoshoot-21.jpg",
+  reception: "ashber-drifa/reception/da-reception-37.jpg",
 };
 
 const chapterLayouts: Record<string, string> = {
