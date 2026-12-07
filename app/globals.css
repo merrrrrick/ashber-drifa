@@ -331,7 +331,7 @@ html::-webkit-scrollbar-corner {
   letter-spacing: -.12em;
 }
 .anniversary-wax-seal > span span { color: #d7a3a1; font-style: italic; }
-.anniversary-card {
+ .anniversary-card {
   position: absolute;
   z-index: 1;
   top: 4%;
@@ -343,8 +343,8 @@ html::-webkit-scrollbar-corner {
   border: 1px solid #e3d9c7;
   background: linear-gradient(145deg, #fffdf6, #f1eadb);
   box-shadow: 0 8px 22px rgb(65 47 30 / 10%);
-  transform: translateY(42%);
-  animation: anniversary-card-rise 1.8s cubic-bezier(.16,1,.3,1) 2.05s forwards;
+  transform: translateY(72%);
+  animation: anniversary-card-rise 1.8s cubic-bezier(.16,1,.3,1) 2.7s forwards;
 }
 .anniversary-card-inner {
   display: flex;
@@ -382,14 +382,17 @@ html::-webkit-scrollbar-corner {
 .anniversary-card-date { margin-top: 8px; font-size: 7px; }
 .anniversary-intro.is-leaving { animation: anniversary-screen-out 1s ease forwards; pointer-events: none; }
 @keyframes anniversary-flap-open {
-  to { transform: rotateX(180deg); }
+  0% { transform: rotateX(0deg); z-index: 4; }
+  99% { z-index: 4; }
+  100% { transform: rotateX(180deg); z-index: 0; }
 }
 @keyframes anniversary-seal-away {
   to { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
 }
 @keyframes anniversary-card-rise {
-  0% { transform: translateY(42%); }
-  100% { transform: translateY(-62%); }
+  0% { z-index: 1; transform: translateY(72%); }
+  1% { z-index: 5; }
+  100% { z-index: 5; transform: translateY(-62%); }
 }
 @keyframes anniversary-copy-reveal {
   to { opacity: 1; transform: translateY(0); }
@@ -409,6 +412,6 @@ html::-webkit-scrollbar-corner {
 @media (prefers-reduced-motion: reduce) {
   .anniversary-copy { opacity: 1; transform: none; animation: none; }
   .anniversary-envelope-flap, .anniversary-wax-seal, .anniversary-card { animation: none; }
-  .anniversary-card { transform: translateY(-62%); }
+  .anniversary-card { z-index: 5; transform: translateY(-62%); }
   .anniversary-intro.is-leaving { animation-duration: 300ms; }
 }
