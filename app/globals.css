@@ -175,9 +175,8 @@ html::-webkit-scrollbar-corner {
 .anniversary-card-copy {
   position: absolute;
   z-index: 8;
-  /* Align the copy to the visible paper bounds after the desktop paper lift. */
-  top: 51.7%;
-  left: 50.25%;
+  top: 53.5%;
+  left: 50%;
   display: flex;
   width: min(44%, 470px);
   flex-direction: column;
@@ -197,7 +196,7 @@ html::-webkit-scrollbar-corner {
   margin: .4em 0 0;
   color: #5b1724;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(25px, 4.2vw, 52px);
+  font-size: clamp(29px, 4.8vw, 62px);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -.04em;
@@ -214,7 +213,7 @@ html::-webkit-scrollbar-corner {
   margin-top: clamp(8px, 1.2vw, 16px);
   color: #8b7562;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(18px, 2.4vw, 30px);
+  font-size: clamp(14px, 1.95vw, 24px);
 }
 .anniversary-card-names i { color: #9a5960; }
 .anniversary-card-date { margin-top: clamp(5px, .7vw, 10px); font-size: clamp(7px, .95vw, 12px); }
