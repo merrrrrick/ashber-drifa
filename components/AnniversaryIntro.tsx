@@ -25,7 +25,7 @@ export default function AnniversaryIntro() {
 
   useEffect(() => {
     const now = new Date();
-    if (now.getFullYear() < 2026) return;
+    if (now.getMonth() !== 11 || now.getDate() !== 8 || now.getFullYear() < 2026) return;
 
     const syncTheme = () => {
       setMonogram(document.documentElement.dataset.theme === "dark" ? darkMonogram : lightMonogram);
@@ -36,7 +36,10 @@ export default function AnniversaryIntro() {
     const themeListener = () => syncTheme();
     window.addEventListener("theme-change", themeListener);
     const exitTimer = window.setTimeout(() => setPhase("leaving"), 7600);
-    const finishTimer = window.setTimeout(() => setPhase("hidden"), 8600);
+    const finishTimer = window.setTimeout(() => {
+      setPhase("hidden");
+      window.dispatchEvent(new Event("anniversary-intro-complete"));
+    }, 8600);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
