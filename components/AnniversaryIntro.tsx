@@ -91,8 +91,10 @@ export default function AnniversaryIntro() {
 
         const envelopeParts = ["#pattern-top", "#closed", "#shadows-inner", "#pattern-bottom", "#accents", "#body", "#bottom-shadow"];
         // The original 500-unit drop is too large at desktop scale; preserve it on mobile.
-        const revealDistance = window.matchMedia("(min-width: 601px)").matches ? 300 : 500;
+        const isDesktop = window.matchMedia("(min-width: 601px)").matches;
+        const revealDistance = isDesktop ? 340 : 500;
         gsap.set(["#pattern-top", "#paper"], { scaleY: 0, transformOrigin: "center bottom" });
+        if (isDesktop) gsap.set("#paper", { y: -45 });
         gsap.set("#paper-mask", { y: 0 });
         gsap.set(envelopeParts, { y: 0 });
         gsap.set("#paper-mask-full", { autoAlpha: 0 });
