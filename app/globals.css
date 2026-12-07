@@ -175,10 +175,11 @@ html::-webkit-scrollbar-corner {
 .anniversary-card-copy {
   position: absolute;
   z-index: 8;
-  top: 53.5%;
-  left: 50%;
+  /* Match the paper's visible bounds after its desktop GSAP y-offset. */
+  top: 51.7%;
+  left: 50.25%;
   display: flex;
-  width: min(44%, 470px);
+  width: 44.1%;
   flex-direction: column;
   align-items: center;
   color: #5b463c;
