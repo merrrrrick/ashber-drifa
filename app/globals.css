@@ -175,15 +175,16 @@ html::-webkit-scrollbar-corner {
 .anniversary-card-copy {
   position: absolute;
   z-index: 8;
-  top: 29%;
+  /* Center the greeting within the SVG's paper bounds (x 406–1041, y 370–801). */
+  top: 60.5%;
   left: 50%;
   display: flex;
-  width: min(50%, 520px);
+  width: min(44%, 470px);
   flex-direction: column;
   align-items: center;
   color: #5b463c;
   text-align: center;
-  transform: translate(-50%, 22px);
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
 .anniversary-card-small, .anniversary-card-date {
@@ -221,7 +222,7 @@ html::-webkit-scrollbar-corner {
 @keyframes anniversary-screen-out { to { opacity: 0; visibility: hidden; } }
 @media (max-width: 600px) {
   .anniversary-scene { width: 100vw; max-height: 76svh; }
-  .anniversary-card-copy { top: 27%; width: 52%; }
+  .anniversary-card-copy { top: 60.5%; width: 44%; }
   .anniversary-card-copy h1 { font-size: clamp(18px, 5.1vw, 30px); }
   .anniversary-card-copy p { font-size: clamp(11px, 3.2vw, 18px); }
   .anniversary-card-names { font-size: clamp(10px, 2.7vw, 15px); }
