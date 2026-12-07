@@ -6,6 +6,7 @@ import IKImage from "@/components/IKImage";
 import Footer from "@/components/Footer";
 import { wedding } from "@/data/wedding";
 import ScrollBasedVelocityImagesDemo from "@/components/ScrollBasedVelocityImagesDemo";
+import AnniversaryIntro from "@/components/AnniversaryIntro";
 
 const chapterCovers: Record<string, string> = {
   groom: "ashber-drifa/groom/da-groom-17.jpg",
@@ -26,6 +27,7 @@ const chapterLayouts: Record<string, string> = {
 export default function Home() {
   return (
     <main className="bg-[var(--paper)]">
+      <AnniversaryIntro />
       <Hero />
       <Navigation />
 
