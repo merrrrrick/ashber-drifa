@@ -9,7 +9,7 @@ import ScrollBasedVelocityImagesDemo from "@/components/ScrollBasedVelocityImage
 
 const chapterCovers: Record<string, string> = {
   groom: "wedding/groom/001.jpg",
-  bride: "wedding/bride/001.jpg",
+  bride: "ashber-drifa/bride/da-bride-47.jpg",
   nuptials: "wedding/nuptials/001.jpg",
   photoshoot: "wedding/photoshoot/001.jpg",
   reception: "ashber-drifa/reception/HUS01249.jpg",
