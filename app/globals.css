@@ -228,18 +228,20 @@ html::-webkit-scrollbar-corner {
 .anniversary-envelope {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: auto;
   overflow: visible;
   filter: drop-shadow(0 20px 28px rgb(57 43 28 / 13%));
 }
 .anniversary-envelope-back {
   position: absolute;
+  z-index: 0;
   inset: 0;
   border: 1px solid #ded4c0;
   background: linear-gradient(145deg, #f6f0df, var(--anniv-paper) 62%, #e9dfca);
 }
 .anniversary-envelope-front {
   position: absolute;
+  z-index: 3;
   inset: 0;
   overflow: hidden;
   clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
@@ -341,8 +343,8 @@ html::-webkit-scrollbar-corner {
   border: 1px solid #e3d9c7;
   background: linear-gradient(145deg, #fffdf6, #f1eadb);
   box-shadow: 0 8px 22px rgb(65 47 30 / 10%);
-  transform: translateY(15%);
-  animation: anniversary-card-rise 1.6s cubic-bezier(.16,1,.3,1) 2.05s forwards;
+  transform: translateY(42%);
+  animation: anniversary-card-rise 1.8s cubic-bezier(.16,1,.3,1) 2.05s forwards;
 }
 .anniversary-card-inner {
   display: flex;
@@ -386,8 +388,8 @@ html::-webkit-scrollbar-corner {
   to { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
 }
 @keyframes anniversary-card-rise {
-  0% { transform: translateY(15%); }
-  100% { transform: translateY(-72%); }
+  0% { transform: translateY(42%); }
+  100% { transform: translateY(-62%); }
 }
 @keyframes anniversary-copy-reveal {
   to { opacity: 1; transform: translateY(0); }
@@ -407,6 +409,6 @@ html::-webkit-scrollbar-corner {
 @media (prefers-reduced-motion: reduce) {
   .anniversary-copy { opacity: 1; transform: none; animation: none; }
   .anniversary-envelope-flap, .anniversary-wax-seal, .anniversary-card { animation: none; }
-  .anniversary-card { transform: translateY(-72%); }
+  .anniversary-card { transform: translateY(-62%); }
   .anniversary-intro.is-leaving { animation-duration: 300ms; }
 }
