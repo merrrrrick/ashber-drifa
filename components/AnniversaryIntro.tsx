@@ -94,7 +94,7 @@ export default function AnniversaryIntro() {
         const isDesktop = window.matchMedia("(min-width: 601px)").matches;
         const revealDistance = isDesktop ? 340 : 500;
         gsap.set(["#pattern-top", "#paper"], { scaleY: 0, transformOrigin: "center bottom" });
-        if (isDesktop) gsap.set("#paper", { y: -45 });
+        if (isDesktop) gsap.set("#paper", { y: -65 });
         gsap.set("#paper-mask", { y: 0 });
         gsap.set(envelopeParts, { y: 0 });
         gsap.set("#paper-mask-full", { autoAlpha: 0 });
